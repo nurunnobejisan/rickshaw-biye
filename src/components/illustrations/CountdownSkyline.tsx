@@ -7,6 +7,7 @@ import { useWedding } from '@/components/context/WeddingContext';
 import { formatLocalizedNumber, joinCoupleNames, pickText, uiLabels } from '@/lib/i18n';
 import { buildEventCalendarPayload, downloadCalendarIcs } from '@/lib/ics';
 import { RoadTrack } from './RoadTrack';
+import { GroomReaction } from './GroomReaction';
 
 interface TimeLeft {
   days: number;
@@ -121,6 +122,9 @@ export function CountdownSkyline({ wheelRotation }: { wheelRotation: MotionValue
           {pickText(config.countdown.heading, lang)}
         </h2>
       </div>
+      <motion.div className="pointer-events-none absolute right-3 top-14 z-20 w-16" animate={{ y: [0, -3, 0] }} transition={{ duration: 2.8, repeat: Infinity, ease: 'easeInOut' }}>
+        <GroomReaction mood="waiting" className="h-auto w-full" />
+      </motion.div>
 
       {/* Pastel Dhaka Skyline behind the 4 color-tabbed flip cards */}
       <div className="relative mt-6 pt-8">

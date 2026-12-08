@@ -8,6 +8,7 @@ import { joinCoupleNames, pickText, uiLabels } from '@/lib/i18n';
 import { RickshawBorderFrame } from './RickshawBorderFrame';
 import { RoadTrack } from './RoadTrack';
 import { WeddingCar } from './WeddingCar';
+import { GroomReaction } from './GroomReaction';
 
 interface DhakaFinaleSceneProps {
   wheelRotation: MotionValue<number>;
@@ -68,6 +69,9 @@ export function DhakaFinaleScene({ wheelRotation }: DhakaFinaleSceneProps) {
         ref={duskRef}
         className="relative bg-gradient-to-b from-[#EDE9F7] via-[#8E7CC3] to-[#241B5E] pt-6"
       >
+        <motion.div className="pointer-events-none absolute right-3 top-4 z-20 w-16" animate={{ y: [0, -6, 0], rotate: [0, 5, 0] }} transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut' }}>
+          <GroomReaction mood="celebrate" className="h-auto w-full" />
+        </motion.div>
         <div className="relative w-full overflow-hidden select-none" aria-hidden="true">
           <svg viewBox="0 0 430 205" className="block h-auto w-full" fill="none">
             <defs>

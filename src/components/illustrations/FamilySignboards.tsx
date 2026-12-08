@@ -5,6 +5,7 @@ import { motion, type MotionValue } from 'framer-motion';
 import { useWedding } from '@/components/context/WeddingContext';
 import { pickText, uiLabels } from '@/lib/i18n';
 import { RoadTrack } from './RoadTrack';
+import { GroomReaction } from './GroomReaction';
 
 interface FamilySignboardsProps {
   wheelRotation: MotionValue<number>;
@@ -28,6 +29,9 @@ export function FamilySignboards({ wheelRotation }: FamilySignboardsProps) {
 
   return (
     <section className="relative overflow-hidden bg-gradient-to-b from-[#FFFDF7] via-[#FAF6EC] to-[#EFF7F1] pt-10">
+      <motion.div className="pointer-events-none absolute left-2 top-8 z-20 w-16" animate={{ y: [0, -3, 0], rotate: [0, 2, 0] }} transition={{ duration: 2.6, repeat: Infinity, ease: 'easeInOut' }}>
+        <GroomReaction mood="proud" className="h-auto w-full" />
+      </motion.div>
       {/* Section Header */}
       <div className="mb-6 px-5 text-center">
         <p className="text-xs font-semibold tracking-wider text-[#006A4E] uppercase">

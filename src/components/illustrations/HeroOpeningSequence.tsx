@@ -7,6 +7,7 @@ import { useWedding } from '@/components/context/WeddingContext';
 import { pickText } from '@/lib/i18n';
 import { RickshawBorderFrame } from './RickshawBorderFrame';
 import { WeddingCar } from './WeddingCar';
+import { GroomReaction } from './GroomReaction';
 
 export type OpeningPhase = 'locked' | 'card-lifting' | 'road-zoom' | 'opened';
 
@@ -567,6 +568,9 @@ export function HeroOpeningSequence({
             <p className="text-xs font-medium text-[#3D405B]">
               {lang === 'bn' ? 'ঢাকা ১২১৩, বাংলাদেশ' : 'Dhaka 1213, Bangladesh'}
             </p>
+          </div>
+          <div className="mx-auto mt-3 w-20">
+            <GroomReaction mood="welcome" className="h-auto w-full" />
           </div>
         </motion.div>
       )}

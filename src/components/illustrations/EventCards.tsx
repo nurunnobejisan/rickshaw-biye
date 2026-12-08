@@ -8,6 +8,7 @@ import type { WeddingEventConfig } from '@/config/wedding.config';
 import { pickText, uiLabels } from '@/lib/i18n';
 import { buildEventCalendarPayload, downloadCalendarIcs } from '@/lib/ics';
 import { RoadTrack } from './RoadTrack';
+import { GroomReaction } from './GroomReaction';
 
 function EventActionButtons({
   event,
@@ -489,15 +490,30 @@ export function EventsShowcase({ wheelRotation }: { wheelRotation: MotionValue<n
       </div>
 
       {/* Event 1: Gaye Holud Tea Stall */}
-      <HoludTeaStallCard event={holud} />
+      <div className="relative">
+        <motion.div className="pointer-events-none absolute -top-2 right-3 z-20 w-16" animate={{ y: [0, -5, 0], rotate: [0, 4, 0] }} transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}>
+          <GroomReaction mood="dance" className="h-auto w-full" />
+        </motion.div>
+        <HoludTeaStallCard event={holud} />
+      </div>
       <RoadTrack wheelRotation={wheelRotation} carDirection="ltr" className="mt-2 mb-10" />
 
       {/* Event 2: Biye Rickshaw Hood */}
-      <BiyeRickshawHoodCard event={biye} />
+      <div className="relative">
+        <motion.div className="pointer-events-none absolute -top-2 left-3 z-20 w-16" animate={{ y: [0, -4, 0], scale: [1, 1.04, 1] }} transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}>
+          <GroomReaction mood="love" className="h-auto w-full" />
+        </motion.div>
+        <BiyeRickshawHoodCard event={biye} />
+      </div>
       <RoadTrack wheelRotation={wheelRotation} carDirection="rtl" className="mt-2 mb-10" />
 
       {/* Event 3: Boubhat Dhaka Bus */}
-      <BoubhatDhakaBusCard event={boubhat} />
+      <div className="relative">
+        <motion.div className="pointer-events-none absolute -top-2 right-3 z-20 w-16" animate={{ y: [0, -5, 0], rotate: [0, -4, 0] }} transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}>
+          <GroomReaction mood="party" className="h-auto w-full" />
+        </motion.div>
+        <BoubhatDhakaBusCard event={boubhat} />
+      </div>
       <RoadTrack
         wheelRotation={wheelRotation}
         showCng

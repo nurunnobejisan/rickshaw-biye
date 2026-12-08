@@ -6,6 +6,7 @@ import { useWedding } from '@/components/context/WeddingContext';
 import { pickText } from '@/lib/i18n';
 import { RickshawBorderFrame } from './RickshawBorderFrame';
 import { RoadTrack } from './RoadTrack';
+import { GroomReaction } from './GroomReaction';
 
 interface InvitationBillboardProps {
   wheelRotation: MotionValue<number>;
@@ -19,6 +20,9 @@ export function InvitationBillboard({ wheelRotation }: InvitationBillboardProps)
       id="invitation-billboard"
       className="relative overflow-hidden bg-gradient-to-b from-[#FFFDF7] via-[#FFF9EE] to-[#F3F8F4] pt-10"
     >
+      <motion.div className="pointer-events-none absolute right-2 top-6 z-20 w-16" animate={{ y: [0, -4, 0] }} transition={{ duration: 2.4, repeat: Infinity, ease: 'easeInOut' }}>
+        <GroomReaction mood="pray" className="h-auto w-full" />
+      </motion.div>
       <div className="relative z-10 mx-auto w-[90%] max-w-[380px]">
         <motion.div
           initial={{ opacity: 0, y: 26 }}
