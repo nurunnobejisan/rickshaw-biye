@@ -15,10 +15,12 @@ import { DhakaFinaleScene } from '@/components/illustrations/DhakaFinaleScene';
 import { FloatingControls } from '@/components/ui/FloatingControls';
 import { CustomizeDrawer } from '@/components/ui/CustomizeDrawer';
 import { FestivePetalsOverlay } from '@/components/ui/FestivePetalsOverlay';
+import { ScrollAndCursorEffects } from '@/components/ui/ScrollAndCursorEffects';
 
 function InvitationStoryCanvas() {
   const [openingPhase, setOpeningPhase] = useState<OpeningPhase>('locked');
   const [autoPlaySignal, setAutoPlaySignal] = useState(0);
+  const [showScrollHint, setShowScrollHint] = useState(false);
 
   const isScrollLocked = openingPhase !== 'opened';
 
@@ -47,6 +49,22 @@ function InvitationStoryCanvas() {
   // 10 full wheel revolutions from top to bottom as the user scrolls
   const wheelRotation = useTransform(smoothScroll, [0, 1], [0, 3600]);
 
+  useEffect(() => {
+    if (isScrollLocked) {
+      setShowScrollHint(false);
+      return;
+    }
+    setShowScrollHint(true);
+    const t = window.setTimeout(() => setShowScrollHint(false), 7000);
+    const unsub = scrollYProgress.on('change', (v) => {
+      if (v > 0.04) setShowScrollHint(false);
+    });
+    return () => {
+      window.clearTimeout(t);
+      unsub();
+    };
+  }, [isScrollLocked, scrollYProgress]);
+
   const handleStartMusic = () => {
     setAutoPlaySignal((n) => n + 1);
   };
@@ -55,12 +73,13 @@ function InvitationStoryCanvas() {
     const target = document.getElementById('invitation-billboard');
     if (target) {
       target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setShowScrollHint(false);
     }
   };
 
   return (
     <div
-      className={`relative w-full bg-[#EAE6DF] ${
+      className={`rb-app-shell relative w-full bg-[#EAE6DF] ${
         isScrollLocked ? 'h-screen overflow-hidden' : 'min-h-screen'
       }`}
     >
@@ -100,6 +119,7 @@ function InvitationStoryCanvas() {
 
       <FloatingControls autoPlaySignal={autoPlaySignal} />
       {!isScrollLocked && <FestivePetalsOverlay />}
+      <ScrollAndCursorEffects showScrollHint={showScrollHint} />
       <CustomizeDrawer />
     </div>
   );
