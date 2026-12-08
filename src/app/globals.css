@@ -1,0 +1,38 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-sans: var(--font-hind-siliguri), var(--font-plus-jakarta), system-ui, sans-serif;
+    --font-serif-bn: var(--font-noto-serif-bengali), serif;
+    --font-display: var(--font-galada), var(--font-noto-serif-bengali), var(--font-plus-jakarta), serif;
+    --font-arabic: var(--font-amiri), serif;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #eae6df;
+    color: #1d1b1a;
+    margin: 0;
+    padding: 0;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-serif-bn {
+  font-family: var(--font-serif-bn);
+}
+
+.font-arabic {
+  font-family: var(--font-arabic);
+}
