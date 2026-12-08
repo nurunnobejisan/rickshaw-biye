@@ -2,6 +2,10 @@
 
 A reusable, open-source, mobile-first (`max-w-[430px]`) digital wedding invitation web application built with **Next.js (App Router, static export ready)**, **TypeScript**, **Tailwind CSS**, and **Framer Motion**, inspired by vibrant Bangladeshi rickshaw art and scroll-driven storytelling.
 
+- **Live Demo:** https://rickshaw-biye.vercel.app
+- **Customize & Share Studio:** https://rickshaw-biye.vercel.app/?customize=1
+- **GitHub Repository:** https://github.com/nurunnobejisan/rickshaw-biye
+
 ## Features
 
 - **Single Source of Truth (`src/config/wedding.config.ts`)**: Edit bilingual (`বাংলা` + `English`) couple names, parents' names, host families, welcome messages, countdown ISO target, and 3 events (Gaye Holud, Biye, Boubhat) in one file.
