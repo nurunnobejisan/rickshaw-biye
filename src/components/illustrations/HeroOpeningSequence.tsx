@@ -234,6 +234,50 @@ export function HeroOpeningSequence({
         </svg>
       </div>
 
+      {/* Festive marigold toran (top corners) */}
+      <motion.div
+        aria-hidden="true"
+        animate={{ opacity: isZoomOrBeyond ? 0 : 1, y: isZoomOrBeyond ? -30 : 0 }}
+        transition={{ duration: 0.8 }}
+        className="pointer-events-none absolute top-0 left-0 z-20 w-28"
+      >
+        <svg viewBox="0 0 120 140" className="h-auto w-full" fill="none">
+          <path d="M0 0 Q40 30 60 90" stroke="#6B7C45" strokeWidth="2.5" />
+          <path d="M0 20 Q30 45 45 95" stroke="#7A8B52" strokeWidth="2" />
+          {[
+            [10, 18], [22, 32], [34, 48], [44, 64], [52, 80], [58, 95]
+          ].map(([cx, cy], i) => (
+            <g key={i}>
+              <circle cx={cx} cy={cy} r="7" fill={i % 2 === 0 ? '#F59E0B' : '#FBBF24'} />
+              <circle cx={cx} cy={cy} r="4" fill={i % 2 === 0 ? '#FDE68A' : '#FEF3C7'} />
+              <circle cx={cx} cy={cy} r="1.5" fill="#D97706" />
+            </g>
+          ))}
+          <ellipse cx="62" cy="100" rx="5" ry="8" fill="#2F855A" />
+        </svg>
+      </motion.div>
+      <motion.div
+        aria-hidden="true"
+        animate={{ opacity: isZoomOrBeyond ? 0 : 1, y: isZoomOrBeyond ? -30 : 0 }}
+        transition={{ duration: 0.8 }}
+        className="pointer-events-none absolute top-0 right-0 z-20 w-28 -scale-x-100"
+      >
+        <svg viewBox="0 0 120 140" className="h-auto w-full" fill="none">
+          <path d="M0 0 Q40 30 60 90" stroke="#6B7C45" strokeWidth="2.5" />
+          <path d="M0 20 Q30 45 45 95" stroke="#7A8B52" strokeWidth="2" />
+          {[
+            [10, 18], [22, 32], [34, 48], [44, 64], [52, 80], [58, 95]
+          ].map(([cx, cy], i) => (
+            <g key={i}>
+              <circle cx={cx} cy={cy} r="7" fill={i % 2 === 0 ? '#F59E0B' : '#FBBF24'} />
+              <circle cx={cx} cy={cy} r="4" fill={i % 2 === 0 ? '#FDE68A' : '#FEF3C7'} />
+              <circle cx={cx} cy={cy} r="1.5" fill="#D97706" />
+            </g>
+          ))}
+          <ellipse cx="62" cy="100" rx="5" ry="8" fill="#2F855A" />
+        </svg>
+      </motion.div>
+
       {/* Left & Right Evergreen Pine Tree Clusters (Part outward during road-zoom) */}
       <motion.div
         aria-hidden="true"
@@ -389,30 +433,31 @@ export function HeroOpeningSequence({
         </svg>
       </motion.div>
 
-      {/* Floating festive sparkles/butterflies on the front */}
+      {/* Floating festive sparkles/butterflies/petals on the front */}
       <div className="pointer-events-none absolute inset-0 z-20" aria-hidden="true">
         {[
-          { left: '12%', top: '18%', size: 16, delay: 0, dur: 5.5 },
-          { left: '78%', top: '22%', size: 14, delay: 0.8, dur: 6.2 },
-          { left: '18%', top: '62%', size: 13, delay: 1.4, dur: 5.8 },
-          { left: '82%', top: '58%', size: 15, delay: 0.3, dur: 6.5 },
-          { left: '50%', top: '14%', size: 12, delay: 1.9, dur: 5.2 },
+          { left: '10%', top: '16%', size: 16, delay: 0, dur: 5.5, icon: '🦋' },
+          { left: '82%', top: '20%', size: 14, delay: 0.8, dur: 6.2, icon: '✨' },
+          { left: '16%', top: '64%', size: 14, delay: 1.4, dur: 5.8, icon: '🌼' },
+          { left: '84%', top: '60%', size: 15, delay: 0.3, dur: 6.5, icon: '🌸' },
+          { left: '50%', top: '12%', size: 12, delay: 1.9, dur: 5.2, icon: '✨' },
+          { left: '28%', top: '74%', size: 13, delay: 2.2, dur: 6.8, icon: '🌼' },
+          { left: '72%', top: '72%', size: 13, delay: 1.1, dur: 6.1, icon: '✦' },
+          { left: '6%', top: '44%', size: 11, delay: 2.6, dur: 7.0, icon: '✨' },
         ].map((b, i) => (
           <motion.div
             key={i}
             className="absolute"
             style={{ left: b.left, top: b.top, fontSize: b.size }}
             animate={{
-              y: [0, -14, 2, -10, 0],
-              x: [0, 8, -6, 6, 0],
-              rotate: [0, 8, -8, 5, 0],
-              opacity: [0.55, 0.95, 0.6, 0.9, 0.55],
+              y: [0, -16, 2, -10, 0],
+              x: [0, 10, -6, 6, 0],
+              rotate: [0, 10, -10, 6, 0],
+              opacity: [0.45, 0.95, 0.55, 0.9, 0.45],
             }}
             transition={{ duration: b.dur, repeat: Infinity, ease: 'easeInOut', delay: b.delay }}
           >
-            <span style={{ filter: 'drop-shadow(0 2px 2px rgba(0,0,0,0.12))' }}>
-              {i % 2 === 0 ? '🦋' : '✨'}
-            </span>
+            <span style={{ filter: 'drop-shadow(0 2px 2px rgba(0,0,0,0.12))' }}>{b.icon}</span>
           </motion.div>
         ))}
       </div>
@@ -431,14 +476,23 @@ export function HeroOpeningSequence({
             transition={{ duration: 0.75, ease: [0.4, 0, 0.2, 1] }}
             className="relative z-30 mx-auto flex w-[88%] max-w-[368px] flex-col items-center pt-4"
           >
+            {/* Soft festive glow behind card */}
+            <div className="pointer-events-none absolute top-10 -z-10 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(253,224,71,0.28),rgba(244,169,30,0.12)_45%,rgba(255,255,255,0)_72%)] blur-2xl" />
+
             {/* Top Sunburst Arch peeking behind the card */}
-            <div className="pointer-events-none -mb-8 w-52 select-none" aria-hidden="true">
+            <motion.div
+              animate={{ y: [0, -3, 0] }}
+              transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
+              className="pointer-events-none -mb-8 w-52 select-none"
+              aria-hidden="true"
+            >
               <svg viewBox="0 0 210 75" className="h-auto w-full" fill="none">
                 <path d="M10 75 A95 95 0 0 1 200 75 Z" fill="#C83E37" />
                 <path d="M30 75 A75 75 0 0 1 180 75 Z" fill="#E67E22" />
                 <path d="M52 75 A53 53 0 0 1 158 75 Z" fill="#F1C40F" />
+                <path d="M72 75 A33 33 0 0 1 138 75 Z" fill="#FDE68A" opacity="0.9" />
               </svg>
-            </div>
+            </motion.div>
 
             <RickshawBorderFrame hanging variant="ivory">
               <div className="text-center">
