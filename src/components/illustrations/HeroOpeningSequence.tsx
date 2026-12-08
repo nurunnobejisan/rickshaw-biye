@@ -58,8 +58,8 @@ export function HeroOpeningSequence({
   const brideName = pickText(config.couple.bride.name, lang);
 
   return (
-    <section className="relative flex h-[100dvh] w-full flex-col justify-between overflow-hidden bg-gradient-to-b from-[#D7ECF7] via-[#EAF5F2] to-[#F6F8F5]">
-      {/* Luminous Sky, Glowing Sun, Drifting Clouds, Flying Birds & Misty Hills */}
+    <section className="relative flex h-[100dvh] w-full flex-col justify-between overflow-hidden bg-gradient-to-b from-[#FBF6E8] via-[#F6F8F5] to-[#EAF2EA]">
+      {/* Warm Mint-Cream Sky, Glowing Sun, Drifting Clouds, Birds & Misty Hills */}
       <div className="pointer-events-none absolute inset-0 z-0" aria-hidden="true">
         <svg
           viewBox="0 0 430 820"
@@ -69,80 +69,168 @@ export function HeroOpeningSequence({
         >
           <defs>
             <linearGradient id="heroSkyGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#CBE5F6" />
-              <stop offset="45%" stopColor="#E7F3F1" />
-              <stop offset="100%" stopColor="#F6F8F5" />
+              <stop offset="0%" stopColor="#FBECC8" />
+              <stop offset="28%" stopColor="#F7F4EA" />
+              <stop offset="58%" stopColor="#EEF5EF" />
+              <stop offset="100%" stopColor="#E7EFE6" />
             </linearGradient>
             <radialGradient id="heroSunGlow" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stopColor="#FDE68A" stopOpacity="0.85" />
-              <stop offset="55%" stopColor="#FDE68A" stopOpacity="0.25" />
-              <stop offset="100%" stopColor="#FDE68A" stopOpacity="0" />
+              <stop offset="0%" stopColor="#FDE68A" stopOpacity="0.95" />
+              <stop offset="45%" stopColor="#FCD34D" stopOpacity="0.35" />
+              <stop offset="100%" stopColor="#FCD34D" stopOpacity="0" />
             </radialGradient>
+            <radialGradient id="heroSunCore" cx="35%" cy="35%" r="65%">
+              <stop offset="0%" stopColor="#FFF7C2" />
+              <stop offset="100%" stopColor="#F59E0B" />
+            </radialGradient>
+            <filter id="cloudBlur">
+              <feGaussianBlur in="SourceGraphic" stdDeviation="0.6" />
+            </filter>
           </defs>
 
-          {/* Soft sky gradient */}
+          {/* Soft warm mint sky */}
           <rect width="430" height="820" fill="url(#heroSkyGrad)" />
 
-          {/* Glowing Sun */}
+          {/* Warm sun glow */}
           <motion.circle
-            cx="330"
-            cy="155"
-            r="72"
+            cx="332"
+            cy="132"
+            r="88"
             fill="url(#heroSunGlow)"
-            animate={{ scale: [1, 1.08, 1], opacity: [0.85, 1, 0.85] }}
-            transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
+            animate={{ scale: [1, 1.1, 1], opacity: [0.8, 1, 0.8] }}
+            transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
           />
-          <circle cx="330" cy="155" r="24" fill="#FEF08A" opacity="0.9" />
+          <motion.circle
+            cx="332"
+            cy="132"
+            r="26"
+            fill="url(#heroSunCore)"
+            animate={{ scale: [1, 1.04, 1] }}
+            transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
+          />
+          {/* Sun rays */}
+          {[0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330].map((a, i) => (
+            <motion.line
+              key={a}
+              x1={332 + Math.cos((a * Math.PI) / 180) * 38}
+              y1={132 + Math.sin((a * Math.PI) / 180) * 38}
+              x2={332 + Math.cos((a * Math.PI) / 180) * (i % 2 === 0 ? 58 : 50)}
+              y2={132 + Math.sin((a * Math.PI) / 180) * (i % 2 === 0 ? 58 : 50)}
+              stroke="#FCD34D"
+              strokeWidth={i % 2 === 0 ? 2.2 : 1.4}
+              strokeLinecap="round"
+              animate={{ opacity: [0.35, 0.8, 0.35] }}
+              transition={{ duration: 3.5, repeat: Infinity, ease: 'easeInOut', delay: i * 0.08 }}
+            />
+          ))}
 
-          {/* Drifting Fluffy Clouds */}
+          {/* Drifting clouds (soft white) */}
           <motion.g
-            animate={{ x: [-20, 28, -20] }}
-            transition={{ duration: 18, repeat: Infinity, ease: 'easeInOut' }}
-            opacity="0.85"
+            animate={{ x: [-30, 35, -30] }}
+            transition={{ duration: 20, repeat: Infinity, ease: 'easeInOut' }}
+            opacity="0.92"
+            filter="url(#cloudBlur)"
           >
-            <ellipse cx="90" cy="110" rx="52" ry="18" fill="#FFFFFF" />
-            <ellipse cx="122" cy="102" rx="36" ry="16" fill="#FFFFFF" />
-            <ellipse cx="64" cy="112" rx="28" ry="13" fill="#FFFFFF" />
+            <ellipse cx="82" cy="108" rx="58" ry="20" fill="#FFFFFF" />
+            <ellipse cx="118" cy="98" rx="40" ry="18" fill="#FFFFFF" />
+            <ellipse cx="52" cy="112" rx="30" ry="14" fill="#FFFFFF" />
+            <ellipse cx="92" cy="118" rx="38" ry="12" fill="#F8FAFC" />
           </motion.g>
 
           <motion.g
-            animate={{ x: [24, -24, 24] }}
-            transition={{ duration: 22, repeat: Infinity, ease: 'easeInOut' }}
-            opacity="0.78"
+            animate={{ x: [30, -28, 30] }}
+            transition={{ duration: 24, repeat: Infinity, ease: 'easeInOut' }}
+            opacity="0.82"
+            filter="url(#cloudBlur)"
           >
-            <ellipse cx="320" cy="210" rx="56" ry="17" fill="#FFFFFF" />
-            <ellipse cx="290" cy="204" rx="34" ry="14" fill="#FFFFFF" />
-            <ellipse cx="352" cy="212" rx="28" ry="12" fill="#FFFFFF" />
+            <ellipse cx="300" cy="198" rx="62" ry="19" fill="#FFFFFF" />
+            <ellipse cx="266" cy="190" rx="38" ry="16" fill="#FFFFFF" />
+            <ellipse cx="338" cy="202" rx="30" ry="13" fill="#FFFFFF" />
+            <ellipse cx="305" cy="208" rx="36" ry="11" fill="#F8FAFC" />
           </motion.g>
 
-          {/* Flying Birds */}
           <motion.g
-            animate={{ x: [-15, 22, -15], y: [0, -8, 0] }}
-            transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut' }}
-            stroke="#4B6B68"
+            animate={{ x: [-15, 20, -15] }}
+            transition={{ duration: 28, repeat: Infinity, ease: 'easeInOut' }}
+            opacity="0.55"
+          >
+            <ellipse cx="210" cy="72" rx="44" ry="13" fill="#FFFFFF" />
+            <ellipse cx="236" cy="68" rx="26" ry="11" fill="#FFFFFF" />
+          </motion.g>
+
+          {/* Flying birds */}
+          <motion.g
+            animate={{ x: [-20, 30, -20], y: [0, -10, 0] }}
+            transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut' }}
+            stroke="#5B6F68"
             strokeWidth="1.8"
             strokeLinecap="round"
             fill="none"
           >
-            <path d="M160 150 Q166 144 172 150 Q178 144 184 150" />
-            <path d="M192 138 Q197 133 202 138 Q207 133 212 138" />
+            <path d="M148 156 Q155 149 162 156 Q169 149 176 156" />
+            <path d="M184 142 Q190 136 196 142 Q202 136 208 142" />
+            <path d="M118 176 Q123 171 128 176 Q133 171 138 176" />
+          </motion.g>
+          <motion.g
+            animate={{ x: [15, -18, 15], y: [0, 6, 0] }}
+            transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut' }}
+            stroke="#5B6F68"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            fill="none"
+            opacity="0.7"
+          >
+            <path d="M58 228 Q63 223 68 228 Q73 223 78 228" />
           </motion.g>
 
-          {/* Misty Sage-Green Hills */}
-          <path
-            d="M0 440 Q95 365 215 415 Q335 355 430 420 L430 820 L0 820 Z"
-            fill="#DCE6DC"
+          {/* Distant misty hills (soft sage, matching reference) */}
+          <path d="M0 430 Q95 355 215 405 Q335 345 430 410 L430 820 L0 820 Z" fill="#DCE6DC" />
+          <path d="M0 478 Q125 408 220 455 Q335 405 430 465 L430 820 L0 820 Z" fill="#C5D8C8" />
+          <path d="M0 525 Q110 470 215 500 Q330 462 430 515 L430 820 L0 820 Z" fill="#A9C7AE" />
+
+          {/* Grass valley floor */}
+          <path d="M0 565 Q215 540 430 565 L430 820 L0 820 Z" fill="#86AE8C" />
+          <path d="M0 610 Q215 592 430 610 L430 820 L0 820 Z" fill="#78A580" />
+
+          {/* Lakeside shimmer (soft) */}
+          <motion.ellipse
+            cx="215"
+            cy="548"
+            rx="118"
+            ry="16"
+            fill="#BFE3F2"
+            opacity="0.55"
+            animate={{ rx: [112, 124, 112], opacity: [0.45, 0.65, 0.45] }}
+            transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut' }}
           />
-          <path
-            d="M0 485 Q125 418 220 465 Q335 415 430 475 L430 820 L0 820 Z"
-            fill="#B8CCB9"
+          <motion.ellipse
+            cx="215"
+            cy="548"
+            rx="72"
+            ry="8"
+            fill="#E8F6FB"
+            opacity="0.7"
+            animate={{ rx: [66, 78, 66], opacity: [0.5, 0.8, 0.5] }}
+            transition={{ duration: 4.2, repeat: Infinity, ease: 'easeInOut' }}
           />
 
-          {/* Grass Valley Floor */}
-          <path
-            d="M0 540 Q215 515 430 540 L430 820 L0 820 Z"
-            fill="#88B08E"
-          />
+          {/* Tiny sparkling stars/sparkles in the warm sky */}
+          {[
+            { cx: 52, cy: 168, r: 2.2, d: 0 },
+            { cx: 392, cy: 96, r: 1.8, d: 0.6 },
+            { cx: 255, cy: 58, r: 1.6, d: 1.1 },
+            { cx: 150, cy: 86, r: 1.5, d: 1.7 },
+          ].map((s, i) => (
+            <motion.circle
+              key={i}
+              cx={s.cx}
+              cy={s.cy}
+              r={s.r}
+              fill="#FDE68A"
+              animate={{ opacity: [0.15, 0.9, 0.15], scale: [0.8, 1.3, 0.8] }}
+              transition={{ duration: 2.8, repeat: Infinity, ease: 'easeInOut', delay: s.d }}
+            />
+          ))}
         </svg>
       </div>
 
@@ -300,6 +388,34 @@ export function HeroOpeningSequence({
           </motion.g>
         </svg>
       </motion.div>
+
+      {/* Floating festive sparkles/butterflies on the front */}
+      <div className="pointer-events-none absolute inset-0 z-20" aria-hidden="true">
+        {[
+          { left: '12%', top: '18%', size: 16, delay: 0, dur: 5.5 },
+          { left: '78%', top: '22%', size: 14, delay: 0.8, dur: 6.2 },
+          { left: '18%', top: '62%', size: 13, delay: 1.4, dur: 5.8 },
+          { left: '82%', top: '58%', size: 15, delay: 0.3, dur: 6.5 },
+          { left: '50%', top: '14%', size: 12, delay: 1.9, dur: 5.2 },
+        ].map((b, i) => (
+          <motion.div
+            key={i}
+            className="absolute"
+            style={{ left: b.left, top: b.top, fontSize: b.size }}
+            animate={{
+              y: [0, -14, 2, -10, 0],
+              x: [0, 8, -6, 6, 0],
+              rotate: [0, 8, -8, 5, 0],
+              opacity: [0.55, 0.95, 0.6, 0.9, 0.55],
+            }}
+            transition={{ duration: b.dur, repeat: Infinity, ease: 'easeInOut', delay: b.delay }}
+          >
+            <span style={{ filter: 'drop-shadow(0 2px 2px rgba(0,0,0,0.12))' }}>
+              {i % 2 === 0 ? '🦋' : '✨'}
+            </span>
+          </motion.div>
+        ))}
+      </div>
 
       {/* STAGE 0 -> 1: Hanging Gatefold Card + Top Sunburst Arch + CTA Button */}
       <AnimatePresence>
