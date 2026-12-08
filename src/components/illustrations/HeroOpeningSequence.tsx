@@ -7,6 +7,7 @@ import { useWedding } from '@/components/context/WeddingContext';
 import { pickText } from '@/lib/i18n';
 import { RickshawBorderFrame } from './RickshawBorderFrame';
 import { WeddingCar } from './WeddingCar';
+import { CartoonWelcomeCouple } from './CartoonWelcomeCouple';
 
 export type OpeningPhase = 'locked' | 'card-lifting' | 'road-zoom' | 'opened';
 
@@ -416,6 +417,32 @@ export function HeroOpeningSequence({
           </motion.div>
         ))}
       </div>
+
+      {/* Cute 3D cartoon bride & groom welcoming on the front (locked screen) */}
+      <motion.div
+        aria-hidden="true"
+        initial={{ opacity: 0, y: 16 }}
+        animate={
+          isZoomOrBeyond
+            ? { opacity: 0, y: 40, scale: 0.9 }
+            : { opacity: 1, y: [0, -4, 0], scale: 1 }
+        }
+        transition={
+          isZoomOrBeyond
+            ? { duration: 0.5, ease: 'easeIn' }
+            : { opacity: { duration: 0.6 }, y: { duration: 3.2, repeat: Infinity, ease: 'easeInOut' } }
+        }
+        className="pointer-events-none absolute bottom-[17%] left-1/2 z-20 w-[210px] -translate-x-1/2"
+      >
+        <CartoonWelcomeCouple className="h-auto w-full drop-shadow-[0_10px_18px_rgba(0,0,0,0.18)]" />
+        <motion.div
+          animate={{ opacity: [0.7, 1, 0.7], scale: [1, 1.03, 1] }}
+          transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
+          className="mx-auto -mt-1 w-max rounded-full bg-white/90 px-3 py-1 text-[10px] font-bold text-[#B83A2D] shadow ring-1 ring-[#E9B44C]/60"
+        >
+          {lang === 'bn' ? 'স্বাগতম! দাওয়াত খুলুন' : 'Welcome! Open the invite'}
+        </motion.div>
+      </motion.div>
 
       {/* STAGE 0 -> 1: Hanging Gatefold Card + Top Sunburst Arch + CTA Button */}
       <AnimatePresence>
