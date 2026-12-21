@@ -2,7 +2,7 @@
 
 A reusable, open-source, mobile-first (`max-w-[430px]`) digital wedding invitation web application built with **Next.js (App Router, static export ready)**, **TypeScript**, **Tailwind CSS**, and **Framer Motion**, inspired by vibrant Bangladeshi rickshaw art and scroll-driven storytelling.
 
-## 🔗 Live Website Links
+## Live Website Links
 
 | Link | URL |
 |---|---|
@@ -51,4 +51,4 @@ Optional background music: drop your audio at `public/music.mp3` or `public/musi
 - Issues: https://github.com/nurunnobejisan/rickshaw-biye/issues
 
 ---
-Made with love for Bangladeshi weddings. **Live:** https://rickshaw-biye.vercel.app
+Live: https://rickshaw-biye.vercel.app

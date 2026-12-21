@@ -1,0 +1,8 @@
+name: Feature request
+description: An idea for rickshaw-biye (invitation customization, animations).
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / motivation
